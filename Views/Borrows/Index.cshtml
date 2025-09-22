@@ -1,0 +1,30 @@
+﻿@model IEnumerable<LibraryMvc.Models.Borrow>
+@{
+    ViewData["Title"] = "Lịch sử mượn sách";
+}
+
+<h2>Lịch sử mượn sách</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">+ Mượn sách</a>
+</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Người mượn</th>
+            <th>Ngày mượn</th>
+            <th>Tên sách</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model)
+{
+        <tr>
+            <td>@item.BorrowerName</td>
+            <td>@item.BorrowDate.ToString("dd/MM/yyyy")</td>
+            <td>@item.Book?.Title</td>
+        </tr>
+}
+    </tbody>
+</table>

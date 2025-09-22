@@ -1,0 +1,15 @@
+﻿@model LibraryMvc.Models.Category
+
+@{
+    ViewData["Title"] = "Xóa thể loại";
+}
+
+<h2>Xóa thể loại</h2>
+
+<h3>Bạn có chắc chắn muốn xóa thể loại "@Model.Name" không?</h3>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Xóa</button>
+    <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+</form>
